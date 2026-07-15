@@ -15,6 +15,10 @@ export const routes: Routes = [
     loadComponent: () => import('./posts/posts').then((m) => m.Posts),
   },
   {
+    path: 'cart',
+    loadComponent: () => import('./cart/cart').then((m) => m.Cart),
+  },
+  {
     path: 'create-skill',
     loadComponent: () => import('./posts/posts').then((m) => m.Posts),
   },

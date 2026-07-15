@@ -14,3 +14,8 @@ export interface Post {
   title: string;
   body: string;
 }
+
+export interface CartItem {
+  product: Product;
+  quantity: number;
+}

@@ -1,0 +1,124 @@
+<h1 class="text-4xl font-bold text-center my-8">Your Cart</h1>
+
+@if (orderPlaced()) {
+<div class="alert alert-success mb-6" role="status" aria-live="polite">
+  <p>Thanks! Your order has been placed.</p>
+</div>
+}
+
+@if (cartService.items().length === 0) {
+<div class="alert alert-info" role="status" aria-live="polite">
+  <p>Your cart is empty.</p>
+</div>
+<div class="flex justify-center mt-6">
+  <a
+    routerLink="/products"
+    class="btn gap-2 border-0 bg-sky-200 font-medium text-sky-900 shadow-sm hover:bg-sky-300 active:bg-sky-400"
+    >Continue shopping</a
+  >
+</div>
+} @else {
+<div class="overflow-x-auto">
+  <table class="table">
+    <caption class="sr-only">Items in your cart</caption>
+    <thead>
+      <tr>
+        <th scope="col">Product</th>
+        <th scope="col">Price</th>
+        <th scope="col">Quantity</th>
+        <th scope="col">Total</th>
+        <th scope="col">
+          <span class="sr-only">Actions</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of cartService.items(); track item.product.id) {
+      <tr>
+        <td>
+          <div class="flex items-center gap-3">
+            <img
+              src="{{ item.product.image }}"
+              alt="{{ item.product.name }}"
+              class="w-14 h-14 object-cover rounded"
+            />
+            <span class="font-medium">{{ item.product.name }}</span>
+          </div>
+        </td>
+        <td>${{ item.product.price.toFixed(2) }}</td>
+        <td>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              class="btn btn-sm btn-square bg-sky-100 border-0 text-sky-900 hover:bg-sky-200"
+              [attr.aria-label]="'Decrease quantity of ' + item.product.name"
+              (click)="decrement(item.product.id, item.quantity)"
+            >
+              −
+            </button>
+            <label
+              [attr.for]="'qty-' + item.product.id"
+              class="sr-only"
+              >Quantity for {{ item.product.name }}</label
+            >
+            <input
+              [attr.id]="'qty-' + item.product.id"
+              type="number"
+              min="1"
+              class="input input-sm w-16 text-center"
+              [value]="item.quantity"
+              (change)="updateQuantity(item.product.id, $any($event.target).value)"
+            />
+            <button
+              type="button"
+              class="btn btn-sm btn-square bg-sky-100 border-0 text-sky-900 hover:bg-sky-200"
+              [attr.aria-label]="'Increase quantity of ' + item.product.name"
+              (click)="increment(item.product.id, item.quantity)"
+            >
+              +
+            </button>
+          </div>
+        </td>
+        <td class="font-semibold">
+          ${{ (item.product.price * item.quantity).toFixed(2) }}
+        </td>
+        <td>
+          <button
+            type="button"
+            class="btn btn-sm border-0 bg-red-100 text-red-800 hover:bg-red-200"
+            [attr.aria-label]="'Remove ' + item.product.name + ' from cart'"
+            (click)="removeItem(item.product.id)"
+          >
+            Remove
+          </button>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<div class="flex justify-end mt-6">
+  <div class="card bg-base-100 shadow-sm w-full max-w-sm">
+    <div class="card-body">
+      <div class="flex justify-between text-base-content/80">
+        <span>Items</span>
+        <span aria-live="polite">{{ cartService.totalQuantity() }}</span>
+      </div>
+      <div class="flex justify-between text-xl font-bold mt-2">
+        <span>Total</span>
+        <span aria-live="polite">${{ cartService.totalPrice().toFixed(2) }}</span>
+      </div>
+      <div class="card-actions mt-4">
+        <button
+          type="button"
+          class="btn w-full gap-2 border-0 bg-sky-200 font-medium text-sky-900 shadow-sm hover:bg-sky-300 active:bg-sky-400"
+          (click)="checkout()"
+        >
+          Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+}

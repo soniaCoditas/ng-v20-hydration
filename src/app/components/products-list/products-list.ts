@@ -1,5 +1,6 @@
-import { Component, input, signal } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { Product } from '../../interfaces';
+import { CartService } from '../../services/cart';
 
 @Component({
   selector: 'app-products-list',
@@ -11,6 +12,7 @@ import { Product } from '../../interfaces';
 export class ProductsList {
   products = input.required<Product[]>();
   loading = signal(true);
+  private cartService = inject(CartService);
 
   constructor() {
     this.heavyComputation();
@@ -28,8 +30,6 @@ export class ProductsList {
     this.loading.set(false);
   }
   addToCart(product: Product) {
-    console.log(`Adding ${product.name} to cart`);
+    this.cartService.addToCart(product);
   }
-
-
 }

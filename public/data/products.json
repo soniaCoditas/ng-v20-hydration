@@ -43,5 +43,32 @@
     "category": "Gaming",
     "description": "Mechanical keyboard with customizable RGB lighting.",
     "image": "/assets/images/gaming-keyboard.png"
+  },
+  {
+    "id": "6",
+    "slug": "wireless-mouse",
+    "name": "Wireless Mouse",
+    "price": 34.99,
+    "category": "Electronics",
+    "description": "Ergonomic wireless mouse with precision tracking and long battery life.",
+    "image": "/assets/images/wireless-mouse.svg"
+  },
+  {
+    "id": "7",
+    "slug": "tv-unit",
+    "name": "TV Unit",
+    "price": 30.99,
+    "category": "Electronics",
+    "description": "55 inch digital TV",
+    "image": "/assets/images/tv-unit.svg"
+  },
+  {
+    "id": "8",
+    "slug": "dell-laptop",
+    "name": "Dell Laptop",
+    "price": 300,
+    "category": "Electronics",
+    "description": "a good laptop for developers",
+    "image": "/assets/images/dell-laptop.svg"
   }
 ]
